@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="page-title">Biodata Digital</title>
+<meta id="page-desc" name="description" content="Biodata digital">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    --tosca-deep: #063230;
+    --tosca-mid: #0c4a45;
+    --almamater-blue: #16447a;
+    --blue-deep: #0a2647;
+    --tosca-glow: #4fd8c9;
+    --gold-seal: #d8b568;
+    --white: #f7faf9;
+    --muted: #aecbc6;
+    --glass-bg: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.16);
+    --shadow-soft: 0 8px 32px rgba(3,20,18,0.35);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ -webkit-tap-highlight-color: transparent; }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(79,216,201,0.16), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(22,68,122,0.5), transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(10,38,71,0.6), transparent 55%),
+      linear-gradient(160deg, var(--tosca-deep) 0%, var(--tosca-mid) 45%, var(--almamater-blue) 85%, var(--blue-deep) 100%);
+    display:flex;
+    justify-content:center;
+    padding: 40px 18px 56px;
+    position: relative;
+    overflow-x:hidden;
+  }
+
+  .orb{ position:fixed; border-radius:50%; filter: blur(60px); opacity:0.35; pointer-events:none; z-index:0; }
+  .orb-1{ width:220px;height:220px; background:var(--tosca-glow); top:-60px; left:-60px; animation: float1 12s ease-in-out infinite; }
+  .orb-2{ width:260px;height:260px; background:var(--almamater-blue); bottom:-80px; right:-70px; animation: float2 14s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(20px, 30px); } }
+  @keyframes float2{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-25px, -20px); } }
+
+  .card{ position: relative; z-index:1; width:100%; max-width:480px; display:flex; flex-direction:column; align-items:center; }
+
+  .reveal{ opacity:0; transform: translateY(16px); animation: riseIn 0.7s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+
+  .avatar-wrap{ position:relative; width:132px; height:132px; margin-bottom: 18px; }
+  .avatar-ring{ position:absolute; inset:-6px; border-radius:50%; background: conic-gradient(from 180deg, var(--tosca-glow), var(--almamater-blue), var(--gold-seal), var(--tosca-glow)); animation: spin 8s linear infinite; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  .avatar{ position:absolute; inset:5px; border-radius:50%; overflow:hidden; background: linear-gradient(145deg,#0e3a37,#123a5c); display:flex; align-items:center; justify-content:center; border: 3px solid var(--tosca-deep); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .avatar .placeholder-icon{ font-size:44px; color: rgba(255,255,255,0.5); }
+
+  .name{ font-family:'Outfit', sans-serif; font-weight:700; font-size: 26px; letter-spacing: 0.2px; text-align:center; }
+
+  .prodi{ margin-top:4px; font-family:'Inter', sans-serif; font-weight:500; font-size: 14px; color: var(--tosca-glow); letter-spacing: 0.6px; text-transform: uppercase; display:flex; align-items:center; gap:6px; }
+  .prodi::before, .prodi::after{ content:""; width:14px; height:1px; background: var(--tosca-glow); opacity:0.6; }
+
+  .quote{ margin-top:14px; max-width: 320px; text-align:center; font-size: 13.5px; line-height:1.6; color: var(--muted); font-style: italic; padding: 0 6px; }
+
+  .badges{ width:100%; display:flex; flex-direction:column; gap:10px; margin-top: 26px; }
+  .badge{ display:flex; align-items:center; gap:12px; padding: 13px 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-soft); }
+  .badge .icon-box{ width:36px; height:36px; flex-shrink:0; border-radius:10px; display:flex; align-items:center; justify-content:center; background: linear-gradient(145deg, rgba(79,216,201,0.25), rgba(22,68,122,0.35)); border:1px solid rgba(255,255,255,0.14); font-size:15px; color: var(--tosca-glow); }
+  .badge .text{ display:flex; flex-direction:column; gap:1px; }
+  .badge .label{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.8px; color: var(--muted); font-weight:600; }
+  .badge .value{ font-size:14.5px; font-weight:600; color: var(--white); font-family:'Outfit', sans-serif; }
+
+  .divider{ width:100%; display:flex; align-items:center; gap:10px; margin: 30px 0 18px; color: var(--muted); font-size:11px; letter-spacing:1.2px; text-transform:uppercase; }
+  .divider::before, .divider::after{ content:""; flex:1; height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); }
+
+  .links{ width:100%; display:flex; flex-direction:column; gap:12px; }
+  .link-btn{ position:relative; display:flex; align-items:center; gap:14px; padding: 15px 18px; text-decoration:none; color: var(--white); background: var(--glass-bg); border:1px solid var(--glass-border); border-radius: var(--radius-md); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-soft); overflow:hidden; transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease; }
+  .link-btn::before{ content:""; position:absolute; inset:0; background: linear-gradient(120deg, rgba(255,255,255,0.12), transparent 40%); opacity:0; transition: opacity 0.25s ease; }
+  .link-btn:hover, .link-btn:focus-visible{ transform: translateY(-3px); background: rgba(255,255,255,0.12); box-shadow: 0 14px 30px rgba(3,20,18,0.45); }
+  .link-btn:hover::before{ opacity:1; }
+  .link-btn:active{ transform: translateY(0px) scale(0.985); }
+  .link-btn .li-icon{ width:42px; height:42px; flex-shrink:0; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .link-btn .li-text{ display:flex; flex-direction:column; line-height:1.25; }
+  .link-btn .li-title{ font-family:'Outfit', sans-serif; font-weight:600; font-size:15px; }
+  .link-btn .li-sub{ font-size:12px; color: var(--muted); }
+  .link-btn .li-arrow{ margin-left:auto; opacity:0.5; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .link-btn:hover .li-arrow{ transform: translateX(3px); opacity:0.9; }
+
+  .wa .li-icon{ background: rgba(37,211,102,0.18); color:#3ddc7c; }
+  .ig .li-icon{ background: rgba(214,90,158,0.18); color:#e785b8; }
+  .li .li-icon{ background: rgba(10,102,194,0.2); color:#4ea1f2; }
+  .tt .li-icon{ background: rgba(255,255,255,0.14); color:#f2f2f2; }
+  .em .li-icon{ background: rgba(216,181,104,0.2); color:#e7c988; }
+
+  .footer{ margin-top: 34px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .seal{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border: 1px dashed rgba(255,255,255,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Outfit', sans-serif;
+  font-weight:700;
+  font-size:11px;
+  color: var(--gold-seal);
+  letter-spacing:0.5px;
+  overflow:hidden;
+  padding:6px;
+}
+.seal img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+  .footer-text{ font-size:11px; color: rgba(255,255,255,0.4); letter-spacing:0.4px; text-align:center; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+  @media (max-width: 360px){
+    .name{ font-size:22px; }
+    .avatar-wrap{ width:112px; height:112px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<main class="card" id="card"></main>
+
+<script>
+/* =========================================================================
+   EDIT HANYA BAGIAN INI UNTUK SETIAP ORANG.
+   Setelah edit, simpan file → cukup ganti nama "index.html" per folder.
+   ========================================================================= */
+const DATA = {
+  name: "Nila Widiati",
+  prodi: "PSIKOLOGI",
+  photo: "nila.png",       // nama file foto, taruh 1 folder dengan file ini
+  quote: "long story short, I survived..",
+
+  badges: [
+    { icon: "fa-solid fa-people-group", label: "Kegiatan", value: "KKN UMP Kelompok 009" },
+    { icon: "fa-solid fa-location-dot", label: "Lokasi",   value: "Desa Karangkemiri, Kebumen" },
+    { icon: "fa-solid fa-camera-retro", label: "Jabatan",   value: "Bendahara" }
+  ],
+
+  // Tipe yang tersedia: "wa" (WhatsApp), "ig" (Instagram), "li" (LinkedIn), "tt" (TikTok), "em" (Email)
+  // Hapus baris yang tidak dipakai, atau tambah baris baru dengan tipe yang sama.
+  links: [
+    { type: "em", title: "Email", sub: "nilawidiatiii@gmail.com", url: "mailto:nilawidiatiii@gmail.com", icon: "fa-brands fa-envelope" },
+    { type: "ig", title: "Instagram", sub: "n.nilaaw_", url: "https://instagram.com/n.nilaaw_", icon: "fa-brands fa-instagram" }
+  ],
+
+  footerLine1: "UMP",
+  footerLine2: "Universitas Muhammadiyah Purwokerto"
+};
+/* ========================================================================= */
+
+(function render(){
+  document.getElementById('page-title').textContent = DATA.name + " — Biodata Digital";
+  document.getElementById('page-desc').setAttribute('content', "Biodata digital " + DATA.name + " — " + DATA.prodi);
+
+  const badgesHtml = DATA.badges.map((b, i) => `
+    <div class="badge reveal" style="animation-delay:${0.3 + i*0.06}s">
+      <div class="icon-box"><i class="${b.icon}"></i></div>
+      <div class="text">
+        <span class="label">${b.label}</span>
+        <span class="value">${b.value}</span>
+      </div>
+    </div>`).join('');
+
+  const linksHtml = DATA.links.map((l, i) => `
+    <a href="${l.url}" target="_blank" rel="noopener" class="link-btn ${l.type} reveal" style="animation-delay:${0.54 + i*0.06}s">
+      <div class="li-icon"><i class="${l.icon}"></i></div>
+      <div class="li-text">
+        <span class="li-title">${l.title}</span>
+        <span class="li-sub">${l.sub}</span>
+      </div>
+      <i class="fa-solid fa-arrow-right li-arrow"></i>
+    </a>`).join('');
+
+  document.getElementById('card').innerHTML = `
+    <div class="avatar-wrap reveal" style="animation-delay:0.05s">
+      <div class="avatar-ring"></div>
+      <div class="avatar">
+        <img src="${DATA.photo}" alt="Foto ${DATA.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <i class="fa-solid fa-user placeholder-icon" style="display:none;"></i>
+      </div>
+    </div>
+
+    <h1 class="name reveal" style="animation-delay:0.12s">${DATA.name}</h1>
+    <p class="prodi reveal" style="animation-delay:0.18s">${DATA.prodi}</p>
+    <p class="quote reveal" style="animation-delay:0.24s">"${DATA.quote}"</p>
+
+    <div class="badges">${badgesHtml}</div>
+
+    <div class="divider reveal" style="animation-delay:0.48s">Hubungi Saya</div>
+
+    <div class="links">${linksHtml}</div>
+
+    <div class="footer reveal" style="animation-delay:0.9s">
+      <div class="seal">
+        <img src="logo-ump.png" alt="Logo UMP" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+        <span style="display:none;">${DATA.footerLine1}</span>
+        </div>
+      <p class="footer-text">${DATA.footerLine2}</p>
+    </div>
+  `;
+})();
+
+window.addEventListener('pageshow', function(e){
+  if (e.persisted) {
+    document.querySelectorAll('.reveal').forEach(function(el){
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = null;
+    });
+  }
+});
+</script>
+
+</body>
+</html>
