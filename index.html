@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Biodata KKN Karangkemiri 009</title>
+<meta name="description" content="Direktori Biodata Digital Kelompok KKN UMP 009 - Desa Karangkemiri, Kebumen">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    --tosca-deep: #063230;
+    --tosca-mid: #0c4a45;
+    --almamater-blue: #16447a;
+    --blue-deep: #0a2647;
+    --tosca-glow: #4fd8c9;
+    --gold-seal: #d8b568;
+    --white: #f7faf9;
+    --muted: #aecbc6;
+    --glass-bg: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.16);
+    --shadow-soft: 0 8px 32px rgba(3,20,18,0.35);
+    --radius-md: 16px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ -webkit-tap-highlight-color: transparent; }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(79,216,201,0.16), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(22,68,122,0.5), transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(10,38,71,0.6), transparent 55%),
+      linear-gradient(160deg, var(--tosca-deep) 0%, var(--tosca-mid) 45%, var(--almamater-blue) 85%, var(--blue-deep) 100%);
+    display:flex;
+    justify-content:center;
+    padding: 40px 18px 56px;
+    position: relative;
+    overflow-x:hidden;
+  }
+
+  .orb{ position:fixed; border-radius:50%; filter: blur(60px); opacity:0.35; pointer-events:none; z-index:0; }
+  .orb-1{ width:220px;height:220px; background:var(--tosca-glow); top:-60px; left:-60px; animation: float1 12s ease-in-out infinite; }
+  .orb-2{ width:260px;height:260px; background:var(--almamater-blue); bottom:-80px; right:-70px; animation: float2 14s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(20px, 30px); } }
+  @keyframes float2{ 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-25px, -20px); } }
+
+  .card{ position: relative; z-index:1; width:100%; max-width:480px; display:flex; flex-direction:column; align-items:center; }
+
+  .reveal{ opacity:0; transform: translateY(16px); animation: riseIn 0.7s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+
+  .seal-top{
+    width:64px; height:64px; border-radius:50%;
+    border: 1px dashed rgba(255,255,255,0.35);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; padding:8px; margin-bottom:18px;
+  }
+  .seal-top img{ width:100%; height:100%; object-fit:contain; }
+  .seal-top span{ display:none; font-family:'Outfit',sans-serif; font-weight:700; font-size:13px; color:var(--gold-seal); }
+
+  .title{
+    font-family:'Outfit', sans-serif;
+    font-weight:700;
+    font-size: 24px;
+    text-align:center;
+    line-height:1.3;
+  }
+
+  .subtitle{
+    margin-top:6px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align:center;
+  }
+
+  .badges{ width:100%; display:flex; flex-direction:column; gap:10px; margin-top: 22px; margin-bottom: 28px; }
+  .badge{ display:flex; align-items:center; gap:12px; padding: 12px 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-soft); }
+  .badge .icon-box{ width:34px; height:34px; flex-shrink:0; border-radius:9px; display:flex; align-items:center; justify-content:center; background: linear-gradient(145deg, rgba(79,216,201,0.25), rgba(22,68,122,0.35)); border:1px solid rgba(255,255,255,0.14); font-size:14px; color: var(--tosca-glow); }
+  .badge .text{ display:flex; flex-direction:column; gap:1px; }
+  .badge .label{ font-size:10px; text-transform:uppercase; letter-spacing:0.8px; color: var(--muted); font-weight:600; }
+  .badge .value{ font-size:13.5px; font-weight:600; color: var(--white); font-family:'Outfit', sans-serif; }
+
+  .divider{ width:100%; display:flex; align-items:center; gap:10px; margin: 4px 0 16px; color: var(--muted); font-size:11px; letter-spacing:1.2px; text-transform:uppercase; }
+  .divider::before, .divider::after{ content:""; flex:1; height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); }
+
+  .members{ width:100%; display:flex; flex-direction:column; gap:11px; }
+
+  .member-btn{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding: 13px 16px;
+    text-decoration:none;
+    color: var(--white);
+    background: var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-soft);
+    overflow:hidden;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+  .member-btn::before{ content:""; position:absolute; inset:0; background: linear-gradient(120deg, rgba(255,255,255,0.12), transparent 40%); opacity:0; transition: opacity 0.25s ease; }
+  .member-btn:hover, .member-btn:focus-visible{ transform: translateY(-3px); background: rgba(255,255,255,0.12); box-shadow: 0 14px 30px rgba(3,20,18,0.45); }
+  .member-btn:hover::before{ opacity:1; }
+  .member-btn:active{ transform: translateY(0px) scale(0.985); }
+
+  .avatar-sm{
+    width:40px; height:40px; flex-shrink:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(145deg, rgba(79,216,201,0.22), rgba(22,68,122,0.32));
+    border:1px solid rgba(255,255,255,0.14);
+    font-family:'Outfit', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color: var(--tosca-glow);
+  }
+
+  .member-name{ font-family:'Outfit', sans-serif; font-weight:600; font-size:15px; }
+  .member-arrow{ margin-left:auto; opacity:0.5; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .member-btn:hover .member-arrow{ transform: translateX(3px); opacity:0.9; }
+
+  .footer{ margin-top: 30px; text-align:center; }
+  .footer-text{ font-size:11px; color: rgba(255,255,255,0.4); letter-spacing:0.4px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<main class="card">
+
+  <div class="seal-top reveal" style="animation-delay:0.05s">
+    <img src="logo-ump.png" alt="Logo UMP" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <span>UMP</span>
+  </div>
+
+  <h1 class="title reveal" style="animation-delay:0.12s">Biodata Digital<br>KKN Kelompok 009</h1>
+  <p class="subtitle reveal" style="animation-delay:0.18s">Selamat datang! Mari menjalin silaturahmi dengan tim KKN Kelompok 009 Desa Karangkemiri. Pindai kode QR pada ID Card atau pilih nama anggota di bawah untuk melihat profil kami.</p>
+
+  <div class="badges">
+    <div class="badge reveal" style="animation-delay:0.24s">
+      <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+      <div class="text">
+        <span class="label">Lokasi</span>
+        <span class="value">Desa Karangkemiri, Kebumen</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider reveal" style="animation-delay:0.3s">Daftar Anggota</div>
+
+  <!-- ================================================================
+       Untuk menambah/mengubah anggota, edit array MEMBERS di bagian
+       <script> paling bawah file ini. Tidak perlu ubah bagian atas.
+       ================================================================ -->
+  <div class="members" id="members"></div>
+
+  <div class="footer reveal" style="animation-delay:0.9s">
+    <p class="footer-text">Universitas Muhammadiyah Purwokerto — KKN 2026</p>
+  </div>
+
+</main>
+
+<script>
+  // Ganti "name" sesuai nama lengkap tiap anggota, dan "file" sesuai nama file .html masing-masing.
+  const MEMBERS = [
+    { name: "Muhammad Firdaus Nur Huda",   file: "idos.html" },
+    { name: "Khairina Alya Faizah",   file: "alya.html" },
+    { name: "Nila Widiati",   file: "nila.html" },
+    { name: "Via Okti Lestari",    file: "via.html" },
+    { name: "Lugas Banar Triyoga",   file: "yoga.html" },
+    { name: "Nahl Nafizah Kanayasaro",   file: "nahl.html" },
+    { name: "Hasnaa Mardiyanti",  file: "hasna.html" },
+    { name: "Sakila Putri Larasati", file: "sakila.html" },
+    { name: "Tegar Dewa Anggoro", file: "tegar.html" },
+    { name: "Aisyah Nur Awwalia",   file: "icha.html" }
+  ];
+
+  const container = document.getElementById('members');
+  container.innerHTML = MEMBERS.map((m, i) => {
+    const initial = m.name.trim().charAt(0).toUpperCase();
+    return `
+      <a href="${m.file}" class="member-btn reveal" style="animation-delay:${0.36 + i*0.05}s">
+        <div class="avatar-sm">${initial}</div>
+        <span class="member-name">${m.name}</span>
+        <i class="fa-solid fa-arrow-right member-arrow"></i>
+      </a>`;
+  }).join('');
+
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) {
+      document.querySelectorAll('.reveal').forEach(function(el){
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = null;
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
